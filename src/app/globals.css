@@ -1,0 +1,365 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ─── */
+:root {
+  --bg-primary: #050505;
+  --bg-secondary: #111111;
+  --bg-tertiary: #1a1a1a;
+  --accent-blue: #0066FF;
+  --accent-cyan: #00D4FF;
+  --accent-gradient: linear-gradient(135deg, #0066FF, #00D4FF);
+  --text-primary: #E8E8E8;
+  --text-secondary: #888888;
+  --text-muted: #555555;
+  --status-online: #00FF88;
+  --blueprint: #1a3a5c;
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --glow-blue: rgba(0, 102, 255, 0.15);
+  --glow-cyan: rgba(0, 212, 255, 0.1);
+  --accent-green: #00FF88;
+  --accent-orange: #FF8A50;
+
+  /* Easings */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-circ: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ─── Base Reset ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto;
+  /* Lenis handles smooth scroll */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: rgba(0, 102, 255, 0.3);
+  color: var(--text-primary);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* ─── Canvas container ─── */
+.canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ─── Scroll container ─── */
+.scroll-container {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.scroll-container>section {
+  pointer-events: auto;
+}
+
+/* ─── Section base ─── */
+.facility-section {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Annotation layer ─── */
+.annotation-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 5;
+  pointer-events: none;
+  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+}
+
+/* ─── Typography utilities ─── */
+.font-display {
+  font-family: var(--font-space), 'Space Grotesk', system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+}
+
+.text-gradient {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glow effects ─── */
+.glow-blue {
+  box-shadow: 0 0 20px var(--glow-blue), 0 0 40px var(--glow-blue);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 20px var(--glow-cyan), 0 0 40px var(--glow-cyan);
+}
+
+.glow-text {
+  text-shadow: 0 0 20px var(--glow-blue), 0 0 40px rgba(0, 102, 255, 0.1);
+}
+
+/* ─── Boot sequence ─── */
+.boot-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 18px;
+  background: var(--accent-cyan);
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+.boot-line {
+  opacity: 0;
+  animation: fadeInLine 0.3s var(--ease-out-expo) forwards;
+}
+
+@keyframes fadeInLine {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Dot navigation ─── */
+.nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: all 0.4s var(--ease-out-expo);
+  cursor: pointer;
+}
+
+.nav-dot.active {
+  background: var(--accent-blue);
+  box-shadow: 0 0 8px var(--glow-blue);
+  transform: scale(1.4);
+}
+
+.nav-dot:hover {
+  background: var(--text-secondary);
+  transform: scale(1.2);
+}
+
+/* ─── Leader line (for annotations) ─── */
+.leader-line {
+  position: relative;
+}
+
+.leader-line::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  width: 16px;
+  height: 1px;
+  background: var(--text-muted);
+  opacity: 0.5;
+}
+
+.leader-line::after {
+  content: '';
+  position: absolute;
+  left: -28px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+}
+
+/* ─── Measurement annotation ─── */
+.measurement {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+}
+
+/* ─── Magnetic button ─── */
+.magnetic-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.4s var(--ease-out-expo);
+  text-decoration: none;
+}
+
+.magnetic-btn:hover {
+  border-color: var(--accent-blue);
+  background: rgba(0, 102, 255, 0.06);
+  box-shadow: 0 0 20px var(--glow-blue);
+}
+
+/* ─── Section label ─── */
+.section-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+}
+
+/* ─── Exhibit card ─── */
+.exhibit {
+  position: relative;
+  padding: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  background: rgba(17, 17, 17, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.exhibit::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 12px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(0, 102, 255, 0.2), transparent 60%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ─── Project Cards ─── */
+.project-card {
+  position: relative;
+  padding: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  background: rgba(17, 17, 17, 0.6);
+  backdrop-filter: blur(8px);
+  transition: all 0.5s var(--ease-out-expo);
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 12px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent 60%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: all 0.5s var(--ease-out-expo);
+}
+
+.project-card:hover {
+  background: rgba(22, 22, 22, 0.8);
+  transform: translateY(-2px);
+}
+
+.tech-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .canvas-container {
+    display: none;
+  }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 767px) {
+  .annotation-layer {
+    display: none;
+  }
+}
