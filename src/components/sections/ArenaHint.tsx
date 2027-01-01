@@ -8,10 +8,10 @@ export default function ArenaHint() {
 
   return (
     <p className="max-w-xs text-lg leading-snug font-medium">
-      That robot is yours. Tap the floor to drive it
+      The robot is a 200. The box is a 500. Tap the floor to drive
       <span className="hidden md:inline">, or use W A S D</span>.
       <span className="block">
-        {hits === 0 ? 'The box has it coming.' : `Box hit ${hits} ${hits === 1 ? 'time' : 'times'}.`}
+        {hits === 0 ? 'Clear the error.' : `Errors cleared: ${hits}`}
       </span>
     </p>
   );

@@ -2,8 +2,8 @@ import { CONTACT, IDENTITY } from '@/lib/constants';
 import ArenaHint from './ArenaHint';
 
 const NAV = [
-  { href: '#record', label: 'Record' },
-  { href: '#builds', label: 'Builds' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#stack', label: 'Stack' },
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -43,8 +43,8 @@ export default function Hero() {
             <ArenaHint />
           </div>
           <div className="flex flex-wrap items-center gap-6 text-lg md:mt-5">
-            <a href="#builds" className="button">
-              See what I’ve built
+            <a href="#projects" className="button">
+              See my projects
             </a>
             <a href={CONTACT.resume} className="link">
               Resume (PDF)

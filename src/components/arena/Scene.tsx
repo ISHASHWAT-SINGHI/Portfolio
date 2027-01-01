@@ -27,7 +27,7 @@ const wrapAngle = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 const SHOTS = {
   wide: [new THREE.Vector3(-4, 5.5, 16), new THREE.Vector3(-4, 3.2, 0)],
   tall: [new THREE.Vector3(0, 7, 20), new THREE.Vector3(0, 1.4, 0)],
-  tape: [new THREE.Vector3(-8, 5.5, 12), new THREE.Vector3(-5, 1.6, 0)],
+  stack: [new THREE.Vector3(-8, 5.5, 12), new THREE.Vector3(-5, 1.6, 0)],
 } as const;
 
 function CameraRig({ still }: { still: boolean }) {
@@ -36,15 +36,16 @@ function CameraRig({ still }: { still: boolean }) {
   const target = useMemo(() => new THREE.Vector3(), []);
 
   useFrame(({ camera, size }, delta) => {
-    const screens = window.scrollY / window.innerHeight;
+    const stack = document.getElementById('stack')?.getBoundingClientRect();
     const remaining =
       document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
     const home = size.width < size.height ? SHOTS.tall : SHOTS.wide;
-    // Swing round for the tape, then back to the opening shot for the contact section.
+    // Move in beside the stack card, then back to the opening shot for the contact section.
     const atEnd = remaining < window.innerHeight * 1.5;
-    const t = atEnd ? 0 : THREE.MathUtils.smoothstep(screens, 0.1, 1);
-    position.lerpVectors(home[0], SHOTS.tape[0], t);
-    target.lerpVectors(home[1], SHOTS.tape[1], t);
+    const besideStack = !!stack && stack.top < window.innerHeight && stack.bottom > 0;
+    const t = besideStack && !atEnd ? 1 : 0;
+    position.lerpVectors(home[0], SHOTS.stack[0], t);
+    target.lerpVectors(home[1], SHOTS.stack[1], t);
     // On tall screens the contact links fill the top half, so drop the arena below them.
     if (atEnd && home === SHOTS.tall) target.y = 4.4;
 
@@ -56,7 +57,7 @@ function CameraRig({ still }: { still: boolean }) {
   return null;
 }
 
-function useClassPlate() {
+function useLabel(big: string, small: string, background: string, colour: string) {
   const texture = useMemo(() => {
     const canvas = document.createElement('canvas');
     canvas.width = 256;
@@ -74,21 +75,21 @@ function useClassPlate() {
     const draw = () => {
       const ctx = (texture.image as HTMLCanvasElement).getContext('2d');
       if (!ctx) return;
-      ctx.fillStyle = INK;
+      ctx.fillStyle = background;
       ctx.fillRect(0, 0, 256, 256);
-      ctx.fillStyle = ARENA;
+      ctx.fillStyle = colour;
       ctx.textAlign = 'center';
-      ctx.font = `900 190px ${family || 'sans-serif'}`;
-      ctx.fillText('30', 128, 168);
+      ctx.font = `900 150px ${family || 'sans-serif'}`;
+      ctx.fillText(big, 128, 148);
       ctx.font = `900 76px ${family || 'sans-serif'}`;
-      ctx.fillText('KG', 128, 238);
+      ctx.fillText(small, 128, 222);
       texture.needsUpdate = true;
       invalidate();
     };
     draw();
     if (family) document.fonts.load(`900 100px ${family}`).then(draw, () => {});
     return () => texture.dispose();
-  }, [texture, invalidate]);
+  }, [texture, invalidate, big, small, background, colour]);
 
   return texture;
 }
@@ -110,7 +111,8 @@ function Wheel({ x, z }: { x: number; z: number }) {
 
 function Fight({ still }: { still: boolean }) {
   const { camera } = useThree();
-  const plate = useClassPlate();
+  const plate = useLabel('200', 'OK', INK, ARENA);
+  const error = useLabel('500', 'ERROR', STEEL, INK);
   const bounds = useBounds();
   const bot = useRef<THREE.Group>(null);
   const drum = useRef<THREE.Group>(null);
@@ -308,7 +310,7 @@ function Fight({ still }: { still: boolean }) {
 
       <mesh ref={box} castShadow>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color={STEEL} roughness={0.8} />
+        <meshStandardMaterial map={error} roughness={0.8} />
       </mesh>
     </>
   );

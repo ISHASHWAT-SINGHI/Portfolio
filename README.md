@@ -1,6 +1,6 @@
 # Shashwat Singh: portfolio
 
-My site, built around a small RoboWar arena. The robot on the first screen is drivable: tap the floor, or use W A S D.
+My backend developer portfolio. I also build combat robots, so the first screen has one you can drive: tap the floor, or use W A S D, and clear the 500 error.
 
 ## Run it
 
