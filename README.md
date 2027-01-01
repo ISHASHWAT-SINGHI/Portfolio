@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shashwat Singh: portfolio
 
-## Getting Started
+My site, built around a small RoboWar arena. The robot on the first screen is drivable: tap the floor, or use W A S D.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000. `npm run lint` and `npm run build` should both pass before deploying.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Change it
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Words, links, results and projects:** `src/lib/constants.ts`
+- **Colours and type:** `src/app/globals.css` (the 3D scene keeps its copy in `src/components/arena/palette.ts`)
+- **Robot, box and camera:** `src/components/arena/Scene.tsx`
+- **Page sections:** `src/components/sections/`
+- **Resume:** replace `public/resume/Shashwat_Singh_Resume.pdf`
+- **Link preview image:** `src/app/opengraph-image.png`, a 1200×630 screenshot of the first screen
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with Next.js, React Three Fiber and Tailwind CSS.

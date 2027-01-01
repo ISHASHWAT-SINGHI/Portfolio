@@ -1,28 +1,26 @@
-import type { Metadata } from 'next';
-import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, IDENTITY } from '@/lib/constants';
+import type { Metadata, Viewport } from 'next';
+import { Barlow, Big_Shoulders_Stencil } from 'next/font/google';
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, IDENTITY, CONTACT } from '@/lib/constants';
 import './globals.css';
 
-const spaceGrotesk = Space_Grotesk({
+const bigShoulders = Big_Shoulders_Stencil({
   subsets: ['latin'],
-  variable: '--font-space',
+  variable: '--font-big-shoulders',
   display: 'swap',
-  weight: ['400', '500', '600', '700'],
+  weight: '900',
+  adjustFontFallback: false, // next/font has no metrics for this one
 });
 
-const inter = Inter({
+const barlow = Barlow({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-barlow',
   display: 'swap',
-  weight: ['400', '500'],
+  weight: ['400', '500', '600'],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-  weight: ['300', '400'],
-});
+export const viewport: Viewport = {
+  themeColor: '#ff8a2a',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -80,15 +78,15 @@ export default function RootLayout({
     jobTitle: IDENTITY.roles,
     description: SITE_DESCRIPTION,
     sameAs: [
-      'https://github.com/ISHASHWAT-SINGHI',
-      'https://www.linkedin.com/in/shashwat-singh-a36666262',
+      CONTACT.github,
+      CONTACT.linkedin,
     ],
   };
 
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${bigShoulders.variable} ${barlow.variable}`}
     >
       <head>
         <script
