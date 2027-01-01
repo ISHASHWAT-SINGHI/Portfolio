@@ -18,7 +18,6 @@ export const CONTACT = {
   github: 'https://github.com/ISHASHWAT-SINGHI',
   linkedin: 'https://www.linkedin.com/in/shashwat-singh-a36666262',
   email: 'shashwatsingh.dev.in@gmail.com',
-  phone: '+91 9415176555',
   resume: '/resume/Shashwat_Singh_Resume.pdf',
 };
 

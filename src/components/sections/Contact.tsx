@@ -4,7 +4,6 @@ const LINKS = [
   { label: 'GitHub', href: CONTACT.github },
   { label: 'LinkedIn', href: CONTACT.linkedin },
   { label: 'Resume (PDF)', href: CONTACT.resume },
-  { label: CONTACT.phone, href: `tel:${CONTACT.phone.replace(/\s/g, '')}` },
 ];
 
 export default function Contact() {
