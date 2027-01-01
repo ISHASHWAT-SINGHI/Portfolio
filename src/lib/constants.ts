@@ -1,143 +1,134 @@
-// ─── Site Configuration ───
-export const SITE_URL = 'https://shashwatsingh.dev';
-export const SITE_NAME = 'Shashwat Singh — Engineering Portfolio';
-export const SITE_DESCRIPTION = 'Building intelligent systems at the intersection of software, AI, and engineering. Portfolio of Shashwat Singh — Software Engineer, AI Systems Developer, Competitive Robotics Engineer.';
+// All the words on the site live here. Edit this file to update the content.
 
-// ─── Identity ───
+// ─── Site ───
+export const SITE_URL = 'https://shashwatsingh.dev';
+export const SITE_NAME = 'Shashwat Singh: backend developer';
+export const SITE_DESCRIPTION =
+  'Shashwat Singh is a backend developer in Lucknow, working with Python, FastAPI, PostgreSQL and Node. Also builds combat robots, and won the 30 kg RoboWar at Prometeo 2026.';
+
 export const IDENTITY = {
   name: 'Shashwat Singh',
-  roles: [
-    'Software Engineer',
-    'AI Systems Developer',
-    'Competitive Robotics Engineer',
-  ],
-  tagline: 'Building intelligent systems at the intersection of software, AI, and engineering.',
-  finalStatement: 'I design, build, deploy, and compete. Intelligent systems that transform ideas into scalable reality.',
+  roles: ['Backend Developer', 'AI Systems Developer', 'Robotics Engineer'],
+  headline: 'I’m a backend developer who also builds combat robots. I design both to take a hit.',
+  intro: 'APIs, databases and self-hosted systems, in Python, FastAPI, PostgreSQL and Node.',
 };
 
-// ─── Contact ───
 export const CONTACT = {
   github: 'https://github.com/ISHASHWAT-SINGHI',
   linkedin: 'https://www.linkedin.com/in/shashwat-singh-a36666262',
   email: 'shashwatsingh.dev.in@gmail.com',
-  phone: '+91 9415176555',
   resume: '/resume/Shashwat_Singh_Resume.pdf',
 };
 
-// ─── Facility Locations ───
-export const LOCATIONS = [
-  { id: 'boot', label: 'Boot', scrollHeight: 0 },
-  { id: 'identity', label: 'Main Gate', scrollHeight: 150 },
-  { id: 'core', label: 'Control Center', scrollHeight: 200 },
-  { id: 'ai-lab', label: 'AI Research Wing', scrollHeight: 300 },
-  { id: 'software', label: 'Software Wing', scrollHeight: 300 },
-  { id: 'infrastructure', label: 'Infrastructure Core', scrollHeight: 250 },
-  { id: 'robotics', label: 'Robotics Hangar', scrollHeight: 350 },
-  { id: 'trophy-hall', label: 'Trophy Hall', scrollHeight: 150 },
-  { id: 'achievements', label: 'Achievement Corridor', scrollHeight: 250 },
-  { id: 'future', label: 'Observation Deck', scrollHeight: 200 },
-] as const;
-
-export type LocationId = (typeof LOCATIONS)[number]['id'];
-
-// ─── Projects ───
-export const PROJECTS = {
-  aiContractReview: {
-    title: 'AI Contract Review Platform',
-    description: 'AI-powered contract analysis. Automated clause extraction. Risk detection.',
-    role: 'Full Stack AI Engineer',
-    stages: ['Document', 'Parse', 'Analyze', 'Risk Detection', 'Intelligence'],
-    tech: ['Python', 'FastAPI', 'LangChain', 'OpenAI', 'React', 'PostgreSQL'],
-    github: '#',
-    highlights: [
-      'Built an NLP pipeline that extracts and classifies legal clauses from uploaded contracts',
-      'Automated risk scoring with configurable thresholds for compliance teams',
-      'End-to-end full stack — FastAPI backend, React frontend, PostgreSQL persistence',
-    ],
-  },
-  patentEngine: {
-    title: 'Patent Intelligence Engine',
-    description: 'Vector-powered patent search. Semantic understanding at scale.',
-    role: 'Backend Engineer',
-    stages: ['Research Papers', 'Embeddings', 'Vector Search', 'Relevant Results'],
-    tech: ['Python', 'Scrapy', 'Vector DB', 'NLP', 'REST API'],
-    github: '#',
-    highlights: [
-      'Crawls and indexes patent databases with structured metadata extraction',
-      'Semantic search via vector embeddings for prior art discovery',
-      'Designed for research teams to surface relevant patents in seconds',
-    ],
-  },
-  stockPro: {
-    title: 'StockPro',
-    description: 'End-to-end inventory intelligence. Suppliers to analytics.',
-    role: 'Full Stack Developer',
-    stages: ['Suppliers', 'Inventory', 'Billing', 'Analytics'],
-    tech: ['JavaScript', 'Next.js', 'Node.js', 'MongoDB', 'Vercel'],
-    github: '#',
-    live: '#',
-    highlights: [
-      'Complete inventory management system with supplier tracking and billing',
-      'Real-time analytics dashboard with stock level monitoring',
-      'Deployed on Vercel with production-grade authentication and role-based access',
-    ],
-  },
-  piVault: {
-    title: 'PiVault',
-    description: 'Self-hosted cloud infrastructure. Raspberry Pi powered.',
-    role: 'Systems Engineer',
-    stages: ['Client Device', 'Secure Tunnel', 'Raspberry Pi', 'Storage System'],
-    tech: ['TypeScript', 'Node.js', 'Raspberry Pi', 'Docker', 'Networking'],
-    github: '#',
-    highlights: [
-      'Personal cloud storage running on Raspberry Pi with encrypted tunneling',
-      'Zero-dependency on third-party cloud — full data sovereignty',
-      'Custom networking layer with secure remote access from any device',
-    ],
-  },
+// ─── One request, traced through StockPro (backend/routers/sales.py) ───
+export const TRACE = {
+  title: 'What happens when a shop makes one sale',
+  request: 'POST /api/v1/sales',
+  steps: [
+    {
+      name: 'Number the bill',
+      detail: 'Lock this financial year’s counter, so two tills can’t print the same bill number.',
+    },
+    {
+      name: 'Take the stock',
+      detail: 'Use the oldest batches first. If there isn’t enough, refuse the whole sale.',
+    },
+    {
+      name: 'Write the ledger',
+      detail: 'Log every item that left the shelf, against the bill that took it.',
+    },
+    {
+      name: 'Settle the money',
+      detail: 'Record the payment and work out again what the customer still owes.',
+    },
+    {
+      name: 'Commit, or undo it all',
+      detail: 'It’s one transaction. If any step fails, the database never saw the sale.',
+    },
+  ],
+  size: 'From StockPro: 64 endpoints and 26 tables on FastAPI and PostgreSQL.',
 };
 
-// ─── Robotics Achievements ───
-export const ROBOTICS_ACHIEVEMENTS = [
-  { title: 'Winner — 30kg RoboWar', event: 'Prometeo 2026', venue: 'IIT Jodhpur' },
-  { title: 'Winner — 8kg RoboWar', event: 'Technex 2026', venue: 'IIT BHU' },
-  { title: 'Gold Medal — Combat Robotics', event: 'AKTU State 2024', venue: '' },
-  { title: 'Gold Medal — Combat Robotics & Drone Race', event: 'AKTU Zonal 2024', venue: '' },
+// ─── Stack ───
+export const STACK = [
+  { label: 'Languages', value: 'Python, TypeScript, JavaScript, SQL, C and C++' },
+  { label: 'APIs', value: 'FastAPI, Express, Flask' },
+  { label: 'Data', value: 'PostgreSQL, SQLAlchemy, Alembic, SQLite, FAISS' },
+  { label: 'Servers', value: 'Linux, Nginx, PM2, Tailscale, GitHub Actions' },
+  { label: 'AI', value: 'Transformers, sentence-transformers, scikit-learn, spaCy' },
+  { label: 'Studying', value: 'B.Tech in Computer Science, SRMCEM Lucknow. GATE 2026 qualified.' },
 ];
 
-// ─── General Achievements ───
-export const ACHIEVEMENTS = [
-  { title: 'Runner-Up', subtitle: 'Code of Law Challenge 2026' },
-  { title: 'GATE 2026 Qualified', subtitle: '' },
-  { title: 'Technical Lead', subtitle: 'GeeksforGeeks SRMCEM' },
-  { title: 'Conducted 10+ Workshops', subtitle: 'Mentored 100+ Students' },
-  { title: 'Drone Workshop Instructor', subtitle: 'Regional Science City' },
-  { title: 'Robotics Club Coordinator', subtitle: '' },
-  { title: 'National Representation', subtitle: 'National-level Robotics Competitions' },
+// ─── Builds ───
+export interface Build {
+  title: string;
+  summary: string;
+  hardPart: string; // what went wrong or got hard, and what was done about it
+  tech: string;
+  github: string;
+  live?: string;
+}
+
+export const BUILDS: Build[] = [
+  {
+    title: 'StockPro',
+    summary:
+      'Inventory and billing for a shop: purchases, sales, returns, credit notes, and a ledger for every customer and supplier.',
+    hardPart:
+      'Returns are harder than sales. A damaged item has to settle the customer’s account without going back on the shelf, so sellable and unsellable stock are counted separately. Purchases carry an idempotency key, so a retry never books the same invoice twice.',
+    tech: 'Python, FastAPI, PostgreSQL, SQLAlchemy, React',
+    github: 'https://github.com/ISHASHWAT-SINGHI/Stockmanagement_online',
+    live: 'https://stockmanagement-online.vercel.app',
+  },
+  {
+    title: 'PiVault',
+    summary:
+      'A private cloud for the house, running on a Raspberry Pi 5 and a USB hard drive. Each user gets a quota, folders upload whole, and it mounts as a normal drive in Windows. Tailscale handles access from outside.',
+    hardPart:
+      'After a power cut, the Pi could boot without its drive, write everything to the SD card and crash. The fix is to lock the empty mount folder, so a missing drive now gives an error instead of a dead system.',
+    tech: 'TypeScript, React, Node, Express, Nginx, Samba, Raspberry Pi',
+    github: 'https://github.com/ISHASHWAT-SINGHI/PiVault',
+  },
+  {
+    title: 'Patent Intelligence Engine',
+    summary:
+      'Give it a PDF and it finds related research. It splits the document into chunks, turns them into embeddings, crawls new AI papers on arXiv and searches them by meaning instead of keywords.',
+    hardPart:
+      'Titles say too little about a paper, so it also reads the page behind each link and ranks it on its best-matching passage.',
+    tech: 'Python, sentence-transformers, FAISS, PyMuPDF, Beautiful Soup',
+    github: 'https://github.com/ISHASHWAT-SINGHI/patent-crawler',
+  },
+  {
+    title: 'AI Contract Review',
+    summary:
+      'Splits a contract into clauses, labels each one, scores its risk and swaps the legalese for plain English. Every warning names the phrase that set it off.',
+    hardPart:
+      'LegalBERT is loaded, but it isn’t trained on these clause types yet. Until there is labelled data, keyword rules make the call.',
+    tech: 'Python, Transformers, LegalBERT, PyPDF2',
+    github: 'https://github.com/ISHASHWAT-SINGHI/legal-doc-analyzer',
+  },
+  {
+    title: 'Flipzon Tracker',
+    summary:
+      '“A caffeine-fueled scraper that tirelessly sniffs out price drops across Amazon and Flipkart like a bloodhound on a budget. It doesn’t sleep. It doesn’t shop. It just scrapes. Relentlessly.”',
+    hardPart:
+      'It runs every morning on GitHub Actions, and won’t predict the best time to buy until it has at least 15 prices to go on.',
+    tech: 'Python, Selenium, SQLite, scikit-learn',
+    github: 'https://github.com/ISHASHWAT-SINGHI/flipzon-tracker',
+  },
 ];
 
-// ─── Robotics Capabilities ───
-export const ROBOTICS_CAPABILITIES = [
-  'Combat Robotics',
-  'Drone Systems',
-  'Mechanical Design',
-  'Sensor Integration',
-  'Embedded Systems',
-  'Rapid Prototyping',
-  'Engineering Leadership',
+// ─── Away from the keyboard ───
+export const FIGHTS = [
+  { result: 'Won', bout: '30 kg RoboWar', event: 'Prometeo 2026, IIT Jodhpur' },
+  { result: 'Won', bout: '8 kg RoboWar', event: 'Technex 2026, IIT BHU' },
+  { result: 'Gold', bout: 'Combat robotics', event: 'AKTU State 2024' },
+  { result: 'Gold', bout: 'Combat robotics and drone race', event: 'AKTU Zonal 2024' },
 ];
 
-// ─── Engineering Disciplines (Control Center) ───
-export const DISCIPLINES = [
-  { id: 'ai', label: 'AI', angle: 0 },
-  { id: 'software', label: 'Software', angle: 90 },
-  { id: 'infrastructure', label: 'Infrastructure', angle: 180 },
-  { id: 'robotics', label: 'Robotics', angle: 270 },
+export const COMMUNITY = [
+  'Technical Lead at GeeksforGeeks SRMCEM since 2023: 10+ workshops, 100+ students mentored.',
+  'Coordinator of GROBOTS, the SRMCEM robotics club.',
+  'Drone workshop instructor at the Regional Science City.',
+  'Runner-up, Code of Law Challenge 2026.',
 ];
-
-// ─── Breakpoints ───
-export const BREAKPOINTS = {
-  mobile: 768,
-  tablet: 1024,
-  desktop: 1280,
-} as const;
